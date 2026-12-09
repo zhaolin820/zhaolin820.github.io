@@ -93,7 +93,7 @@ test("research citations preserve full arXiv preprint labels", async ({ page }) 
   );
 
   expect(labels.length).toBeGreaterThan(0);
-  expect(labels).toContain("arXiv preprint arXiv:2605.08772");
+  expect(labels).toContain("arXiv preprint arXiv:2609.18027");
   expect(labels).toContain("arXiv preprint arXiv:2607.10746");
   expect(labels.every((label) => /^arXiv preprint arXiv:\d{4}\.\d{4,5}(?:v\d+)?$/.test(label))).toBe(true);
 });

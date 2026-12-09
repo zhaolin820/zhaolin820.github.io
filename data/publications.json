@@ -106,32 +106,12 @@
         },
         {
           "authors": "Z. Zhou, <b>Z. Wang</b>, and Y. Liu",
-          "title": "Fidelity Where it Matters: Site-Specific Nonuniform Refinement for Wireless Digital Twins",
-          "date": "May 2026",
-          "main_link": "https://arxiv.org/abs/2605.08772",
-          "links": [],
-          "id": "fidelity-where-it-matters-site-specific-nonuniform-refinement-for-wireless-digital-twins",
-          "date_iso": "2026-05",
-          "is_first_author": false
-        },
-        {
-          "authors": "Z. Zhou, <b>Z. Wang</b>, and Y. Liu",
           "title": "Fast Beam-Brainstorm: Few-Step Generative Site-Specific Beamforming with Flexible Probing",
           "date": "Mar. 2026",
           "main_link": "https://arxiv.org/abs/2603.17622",
           "links": [],
           "id": "fast-beam-brainstorm-few-step-generative-site-specific-beamforming-with-flexible-probing",
           "date_iso": "2026-03",
-          "is_first_author": false
-        },
-        {
-          "authors": "Z. Zhou, <b>Z. Wang</b>, and Y. Liu",
-          "title": "Beam-Brainstorm: A Generative Site-Specific Beamforming Approach",
-          "date": "Jan. 2026",
-          "main_link": "https://arxiv.org/abs/2601.02219",
-          "links": [],
-          "id": "beam-brainstorm-a-generative-site-specific-beamforming-approach",
-          "date_iso": "2026-01",
           "is_first_author": false
         }
       ]
@@ -141,12 +121,63 @@
       "title": "Journal Articles",
       "items": [
         {
+          "authors": "Z. Zhou, <b>Z. Wang</b>, and Y. Liu",
+          "title": "Beam-Brainstorm: A Generative Site-Specific Beamforming Approach",
+          "journal": "IEEE Transactions on Wireless Communications",
+          "status": "early access",
+          "date": "2026",
+          "main_link": "https://ieeexplore.ieee.org/document/11826255/",
+          "links": [
+            {
+              "text": "arXiv",
+              "url": "https://arxiv.org/abs/2601.02219"
+            }
+          ],
+          "id": "beam-brainstorm-a-generative-site-specific-beamforming-approach",
+          "date_iso": "2026-12",
+          "is_first_author": false
+        },
+        {
+          "authors": "Z. Zhou, <b>Z. Wang</b>, and Y. Liu",
+          "title": "Fidelity Where it Matters: Site-Specific Nonuniform Refinement for Wireless Digital Twins",
+          "journal": "IEEE Journal on Selected Areas in Communications",
+          "status": "early access",
+          "date": "2026",
+          "main_link": "https://ieeexplore.ieee.org/document/11828211/",
+          "links": [
+            {
+              "text": "arXiv",
+              "url": "https://arxiv.org/abs/2605.08772"
+            }
+          ],
+          "id": "fidelity-where-it-matters-site-specific-nonuniform-refinement-for-wireless-digital-twins",
+          "date_iso": "2026-12",
+          "is_first_author": false
+        },
+        {
+          "id": "flexible-continuous-aperture-arrays",
+          "authors": "K. R. R. Ranasinghe, <b>Z. Wang</b>, G. T. F. de Abreu, and E. Björnson",
+          "title": "Flexible Continuous Aperture Arrays",
+          "journal": "IEEE Journal on Selected Areas in Communications",
+          "status": "vol. 44, pp. 6809-6824",
+          "date": "2026",
+          "date_iso": "2026-11",
+          "is_first_author": false,
+          "main_link": "https://ieeexplore.ieee.org/document/11816174/",
+          "links": [
+            {
+              "text": "arXiv",
+              "url": "https://arxiv.org/abs/2511.09244"
+            }
+          ]
+        },
+        {
           "authors": "Y. Zhou, <b>Z. Wang</b>, J. Jin, H. Qin, and Y. Liu",
           "title": "CA-ONet: A Deep Operator Network for Continuous Aperture Beamforming",
           "journal": "IEEE Wireless Communications Letters",
-          "status": "early access",
+          "status": "vol. 15, pp. 6639-6643",
           "date": "2026",
-          "main_link": "https://ieeexplore.ieee.org/abstract/document/11804326/",
+          "main_link": "https://ieeexplore.ieee.org/document/11804326/",
           "links": [],
           "id": "ca-onet-a-deep-operator-network-for-continuous-aperture-beamforming",
           "date_iso": "2026-11",
@@ -606,11 +637,11 @@
           "authors": "H. Jiang, <b>Z. Wang</b>, and Y. Liu",
           "title": "Near-Field Sensing Enabled Predictive Beamforming: From Estimation to Tracking",
           "journal": "IEEE Transactions on Communications",
-          "status": "early access",
+          "status": "vol. 74, pp. 17005-17019",
           "date": "2026",
           "date_iso": "2026-08",
           "is_first_author": false,
-          "main_link": "https://arxiv.org/abs/2408.02027",
+          "main_link": "https://ieeexplore.ieee.org/document/11715820/",
           "links": [
             {
               "text": "arXiv",
@@ -628,7 +659,7 @@
           "date": "2026",
           "date_iso": "2026-08",
           "is_first_author": false,
-          "main_link": "https://arxiv.org/abs/2510.02029",
+          "main_link": "https://ieeexplore.ieee.org/document/11704840/",
           "links": [
             {
               "text": "arXiv",
@@ -646,7 +677,7 @@
           "date": "2026",
           "date_iso": "2026-07",
           "is_first_author": false,
-          "main_link": "https://arxiv.org/abs/2601.18927",
+          "main_link": "https://ieeexplore.ieee.org/document/11683751/",
           "links": [
             {
               "text": "arXiv",
@@ -727,9 +758,9 @@
           "authors": "H. Jiang, <b>Z. Wang</b>, Y. Liu, H. Shin, A. Nallanathan, and Y. Liu",
           "title": "Near-Field Sensing Enabled Predictive Beamforming: Fundamentals, Framework, and Opportunities",
           "journal": "IEEE Communications Magazine",
-          "status": "early access",
-          "date": "2026",
-          "main_link": "https://doi.org/10.1109/MCOM.001.2500334",
+          "status": "vol. 64, no. 11, pp. 58-64",
+          "date": "Nov. 2026",
+          "main_link": "https://ieeexplore.ieee.org/document/11503848/",
           "links": [
             {
               "text": "arXiv",
@@ -737,7 +768,7 @@
             }
           ],
           "id": "near-field-sensing-enabled-predictive-beamforming-fundamentals-framework-and-opportunities",
-          "date_iso": "2026-05",
+          "date_iso": "2026-11",
           "is_first_author": false
         },
         {
@@ -840,7 +871,7 @@
           "date": "2026",
           "date_iso": "2026-01",
           "is_first_author": false,
-          "main_link": "https://arxiv.org/abs/2506.14298",
+          "main_link": "https://ieeexplore.ieee.org/document/11358830/",
           "links": [
             {
               "text": "arXiv",
@@ -893,7 +924,7 @@
           "authors": "C. J. Zhao, <b>Z. Wang</b>, and Y. Liu",
           "title": "Generative Site-Specific Beamforming via Information-Maximizing Codebook",
           "journal": "IEEE Transactions on Signal Processing",
-          "status": "early access",
+          "status": "vol. 74, pp. 4081-4096",
           "date": "2026",
           "main_link": "https://ieeexplore.ieee.org/document/11683655",
           "links": [
@@ -1110,7 +1141,7 @@
           "journal": "IEEE Wireless Communications",
           "status": "vol. 32, no. 4, pp. 38-45",
           "date": "Aug. 2025",
-          "main_link": "https://arxiv.org/abs/2412.00894",
+          "main_link": "https://ieeexplore.ieee.org/document/11095329/",
           "links": [
             {
               "text": "arXiv",
