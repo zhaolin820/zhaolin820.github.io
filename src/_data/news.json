@@ -1,5 +1,14 @@
 [
   {
+    "date_iso": "2026-11",
+    "display_date": "2026-11",
+    "segments": [
+      { "text": "Delivered an invited talk on " },
+      { "text": "Site-Specific Wireless Intelligence: From Machine Learning to Agents", "italic": true },
+      { "text": " in the Master Talk Series hosted by Samsung R&D Institute China - Beijing." }
+    ]
+  },
+  {
     "date_iso": "2026-05",
     "display_date": "2026-05",
     "segments": [

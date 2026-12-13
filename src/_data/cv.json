@@ -109,6 +109,11 @@
   "talks": [
     {
       "year": "2026",
+      "title": "Site-Specific Wireless Intelligence: From Machine Learning to Agents",
+      "venue": "Master Talk Series, Samsung R&D Institute China - Beijing"
+    },
+    {
+      "year": "2026",
       "title": "Site-Specific Learning via Digital Twins: The Next-Generation AI for Wireless",
       "venue": "IEEE SPCC-TC Meeting @ ICC, Glasgow, U.K."
     },
