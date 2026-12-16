@@ -2,42 +2,86 @@
 layout: layouts/base.njk
 permalink: research.html
 title: Research — Zhaolin Wang
-description: Research directions of Zhaolin Wang in site-specific wireless learning, digital twins, electromagnetic signal theory, continuous-aperture arrays, communications, and sensing.
+description: Explore Zhaolin Wang’s research on site-specific wireless intelligence, digital twins, AI agents for wireless networks, wireless for edge and physical AI, and electromagnetic theory.
 canonicalPath: /research.html
 currentNav: Research
-socialImage: /assets/images/site_specific_learning.png
 ---
 {% from "components/publication.njk" import researchCitation %}
 
 <header class="page-header scroll-reveal">
-  <h1 class="page-title">research</h1>
+  <h1 class="page-title">Research</h1>
 </header>
 
 {% for direction in research.directions %}
-<article class="content-section research-direction scroll-reveal" aria-labelledby="{{ direction.id }}-title">
-  <div class="research-header">
-    <span class="research-index">0{{ loop.index }}</span>
-    <h2 id="{{ direction.id }}-title" class="research-title"><span class="research-accent">{{ direction.accent }}</span> {{ direction.title }}</h2>
+{% set number = loop.index | directionNumber %}
+{% set remaining = direction | remainingPapers %}
+<article id="{{ direction.id }}" class="research-direction scroll-reveal" aria-labelledby="{{ direction.id }}-title">
+  {% if direction.image %}
+  <div class="research-figure">
+    <img class="research-image" src="{{ direction.poster or direction.image }}" alt="{{ direction.image_alt }}"
+         {% if direction.poster %}data-animation="{{ direction.image }}" loading="lazy"{% endif %}>
+    <span class="area-number" aria-hidden="true">{{ number }}</span>
+  </div>
+  {% endif %}
+  <div class="research-body">
+    <h2 id="{{ direction.id }}-title" class="research-title">
+      {% if not direction.image %}<span class="area-number" aria-hidden="true">{{ number }}</span>{% endif %}
+      {{ direction.title }}
+    </h2>
+    <p class="research-summary">{{ direction | researchSummary(software.projects) }}</p>
+
+    {% if direction.selected_publications.length or remaining.count %}
+    <div class="paper-heading">
+      {% if direction.selected_publications.length %}
+      <h3 class="selected-heading">Selected paper{% if direction.selected_publications.length != 1 %}s{% endif %}</h3>
+      {% endif %}
+      {% if remaining.count %}
+      <button type="button" class="research-more" aria-controls="{{ direction.id }}-papers" aria-expanded="false" hidden>
+        {{ remaining.count }} {% if direction.selected_publications.length %}more {% endif %}paper{% if remaining.count != 1 %}s{% endif %}
+      </button>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if direction.selected_publications.length %}
+    <ul class="research-paper-list selected-papers">
+      {% for paper in direction.selected_publications %}
+      {% set item = publications | findPublication(paper.id, researchExtras) %}
+      {% set arxivIdentifier = item.main_link | arxivId %}
+      <li>
+        <a href="{{ item.main_link }}" aria-label="{{ paper.label }}{% if paper.label_detail %} ({{ paper.label_detail }}){% endif %} — {{ item.title }}, {{ paper.venue }} {{ item.date_iso | publicationYear }}">
+          <span class="paper-label">{{ paper.label }}</span>
+          <span class="paper-source">{{ paper.venue }}’{{ item.date_iso.slice(2, 4) }}</span>
+          <span class="paper-tooltip">{{ item.title }}{% if paper.label_detail %}<br>{{ paper.label_detail }}{% endif %}{% if arxivIdentifier %} <cite>arXiv preprint arXiv:{{ arxivIdentifier }}</cite>{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </div>
 
-  <p class="research-summary">{{ direction.summary }}</p>
-
-  <figure class="research-figure">
-    <img class="research-image" src="{{ direction.image }}" alt="{{ direction.image_alt }}">
-  </figure>
-
-  <div class="research-groups">
-    {% for group in direction.groups %}
+  {% if remaining.count %}
+  <div class="research-groups" id="{{ direction.id }}-papers">
+    {% for group in remaining.groups %}
+    {% if group.title %}
     <section class="research-group" aria-labelledby="{{ direction.id }}-group-{{ loop.index }}">
       <h3 id="{{ direction.id }}-group-{{ loop.index }}" class="research-group-title">{{ group.title }}</h3>
+    {% endif %}
       <ul class="research-paper-list">
-        {% for publicationId in group.publication_ids %}
+        {% for publicationId in group.ids %}
           {% set item = publications | findPublication(publicationId, researchExtras) %}
           {{ researchCitation(item) }}
         {% endfor %}
       </ul>
+    {% if group.title %}
     </section>
+    {% endif %}
     {% endfor %}
   </div>
+  {% endif %}
 </article>
 {% endfor %}
+
+<p class="research-footer">
+  My earlier work spans near-field communications, pinching-antenna systems, and integrated sensing and communications.
+  <a href="/publications.html">See all publications <span aria-hidden="true">→</span></a>
+</p>

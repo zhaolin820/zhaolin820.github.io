@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: index.html
 title: Zhaolin Wang — Research Assistant Professor at HKU
-description: Academic homepage of Zhaolin Wang, Research Assistant Professor at The University of Hong Kong, working on next-generation wireless communications and sensing.
+description: Academic homepage of Zhaolin Wang, Research Assistant Professor at The University of Hong Kong, studying AI for wireless networks, wireless communications for edge and physical AI, and electromagnetic theory.
 canonicalPath: /
 currentNav: Home
 socialImage: /assets/images/me.jpg
@@ -18,7 +18,7 @@ socialImage: /assets/images/me.jpg
         Welcome! I am a Research Assistant Professor in the Department of Electrical and Computer Engineering at <a href="https://www.hku.hk/">The University of Hong Kong (HKU)</a>. Prior to joining HKU in 2025, I was a Postdoctoral Research Assistant at <a href="https://www.qmul.ac.uk/">Queen Mary University of London (QMUL)</a>, where I also received my Ph.D. in 2024 under the supervision of <a href="https://www.eee.hku.hk/~yuanwei/">Prof. Yuanwei Liu</a>.
       </p>
       <p>
-        My research lies at the intersection of wireless communications, artificial intelligence, and electromagnetism.
+        I study how AI can improve wireless networks and how wireless communication can support edge and physical AI. I also work on the electromagnetic limits of communication and sensing.
       </p>
 
       <div class="about-contact">
@@ -55,6 +55,31 @@ socialImage: /assets/images/me.jpg
     <aside class="about-profile" aria-label="Portrait">
       <img class="profile-photo" src="/assets/images/me.jpg" width="250" height="313" alt="Portrait of Zhaolin Wang">
     </aside>
+  </div>
+</section>
+
+<section class="content-section scroll-reveal" aria-labelledby="areas-title">
+  <div class="area-heading">
+    <h2 id="areas-title" class="section-heading">research directions</h2>
+    <a href="/research.html">View all <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="area-row">
+    <button type="button" class="area-step area-prev" aria-label="Previous research direction" aria-controls="areas" hidden>←</button>
+    <div class="area-grid" id="areas">
+      {% for direction in research.directions %}
+      <a class="area-card" href="/research.html#{{ direction.id }}">
+        {% if direction.image %}
+        <span class="area-figure">
+          <img class="area-image" alt="" src="{{ direction.poster or direction.image }}"
+               {% if direction.poster %}data-animation="{{ direction.image }}" loading="lazy"{% endif %}>
+          <span class="area-number" aria-hidden="true">{{ loop.index | directionNumber }}</span>
+        </span>
+        {% endif %}
+        <span class="area-caption">{{ direction.short_title or direction.title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <button type="button" class="area-step area-next" aria-label="Next research direction" aria-controls="areas" hidden>→</button>
   </div>
 </section>
 

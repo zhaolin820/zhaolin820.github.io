@@ -27,7 +27,15 @@ for (const viewport of viewports) {
           scrollWidth: document.documentElement.scrollWidth,
           toggle: { left: toggle.left, right: toggle.right, top: toggle.top, bottom: toggle.bottom },
           navLinks: { left: navLinks.left, right: navLinks.right, top: navLinks.top, bottom: navLinks.bottom },
-          oversizedImages: [...document.images].filter((image) => image.getBoundingClientRect().right > document.documentElement.clientWidth + 1).length
+          oversizedImages: [...document.images].filter((image) => {
+            // The directions row clips cards beyond its own scrollport.
+            const row = image.closest(".area-grid");
+            if (row && getComputedStyle(row).overflowX === "auto") {
+              return image.clientWidth > image.parentElement.clientWidth
+                || row.getBoundingClientRect().right > document.documentElement.clientWidth + 1;
+            }
+            return image.getBoundingClientRect().right > document.documentElement.clientWidth + 1;
+          }).length
         };
       });
 
@@ -41,6 +49,42 @@ for (const viewport of viewports) {
     });
   }
 }
+
+test("homepage directions stay in one row and scroll by card on narrow screens", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/index.html");
+  const cards = page.locator(".area-card");
+  const previous = page.getByRole("button", { name: "Previous research direction" });
+  const next = page.getByRole("button", { name: "Next research direction" });
+
+  const count = await cards.count();
+  expect(count).toBeGreaterThanOrEqual(5);
+  await cards.first().scrollIntoViewIfNeeded();
+  if (count === 5) {
+    await expect(next).toBeHidden();
+    await expect(previous).toBeHidden();
+  }
+  const tops = await cards.evaluateAll((items) => items.map((card) => card.offsetTop));
+  expect(new Set(tops).size).toBe(1);
+  await expect(cards.nth(4)).toBeInViewport({ ratio: 0.99 });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await cards.first().scrollIntoViewIfNeeded();
+  await expect(previous).toBeDisabled();
+  await expect(cards.last()).not.toBeInViewport();
+  await next.click();
+  await expect(cards.first()).not.toBeInViewport();
+  await expect(cards.nth(1)).toBeInViewport({ ratio: 0.99 });
+  await previous.click();
+  await expect(cards.first()).toBeInViewport({ ratio: 0.99 });
+  await cards.last().focus();
+  await expect(cards.last()).toBeInViewport({ ratio: 0.99 });
+  await expect(next).toBeDisabled();
+  const destination = await cards.last().getAttribute("href");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(destination);
+});
 
 test("theme selection persists across pages", async ({ page }) => {
   await page.goto("/index.html");
@@ -85,6 +129,61 @@ test("all public publications are rendered without JavaScript", async ({ browser
   await expect(page.getByText("Co-Author", { exact: true })).toHaveCount(2);
   await context.close();
 });
+
+test("expanding research papers leaves the main image and selected papers in place", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/research.html");
+  const direction = page.locator("#site-specific-learning");
+  const image = direction.getByRole("img");
+  const more = direction.getByRole("button", { name: /more papers/ });
+  const groups = direction.locator(".research-groups");
+  await page.evaluate(() => document.fonts.ready);
+  const height = await image.evaluate((el) => el.offsetHeight);
+  await expect(groups).toBeHidden();
+  await more.press("Enter");
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await expect(groups).toBeVisible();
+  await expect(groups.getByRole("list")).toHaveCount(1);
+  await expect(groups.getByRole("heading")).toHaveCount(0);
+  await expect(direction.locator(".selected-papers")).toBeVisible();
+  expect(await image.evaluate((el) => el.offsetHeight)).toBe(height);
+  await more.press("Space");
+  await expect(more).toHaveAttribute("aria-expanded", "false");
+  await expect(groups).toBeHidden();
+});
+
+test("research figures display inline", async ({ page }) => {
+  await page.goto("/research.html");
+  await expect(page.locator("a .research-image, button .research-image, dialog .research-image")).toHaveCount(0);
+  const twins = page.locator("#wireless-digital-twins");
+  await expect(twins.getByRole("link", { name: "OpenAirTwin" })).toHaveAttribute("href", "/software.html#openairtwin");
+});
+
+for (const route of ["/index.html", "/research.html"]) {
+  test(`${route} plays research animations without controls and respects reduced motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(route);
+    const images = await page.locator("img[data-animation]").all();
+    expect(images.length).toBeGreaterThanOrEqual(5);
+    await expect(page.locator(".area-grid button, .research-figure button")).toHaveCount(0);
+    for (const image of images) {
+      const animation = await image.getAttribute("data-animation");
+      await expect(image).toHaveAttribute("src", animation);
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((element) => element.decode());
+    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const image of images) {
+      await expect(image).not.toHaveAttribute("src", await image.getAttribute("data-animation"));
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((element) => element.decode());
+    }
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    for (const image of images) {
+      await expect(image).toHaveAttribute("src", await image.getAttribute("data-animation"));
+    }
+  });
+}
 
 test("research citations preserve full arXiv preprint labels", async ({ page }) => {
   await page.goto("/research.html");

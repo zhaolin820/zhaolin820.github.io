@@ -63,6 +63,24 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("formatAuthors", formatAuthors);
   eleventyConfig.addFilter("arxivId", arxivId);
   eleventyConfig.addFilter("publicationYear", publicationYear);
+  eleventyConfig.addFilter("directionNumber", (index) => String(index).padStart(2, "0"));
+  eleventyConfig.addFilter("researchSummary", (direction, projects) => {
+    let text = escapeHtml(direction.summary);
+    for (const id of direction.software_ids ?? []) {
+      const project = projects.find((item) => item.id === id);
+      const name = escapeHtml(project.name);
+      text = text.replace(name, () => `<a href="/software.html#${encodeURIComponent(id)}">${name}</a>`);
+    }
+    return new nunjucks.runtime.SafeString(text);
+  });
+  eleventyConfig.addFilter("remainingPapers", (direction) => {
+    const selected = new Set(direction.selected_publications?.map((paper) => paper.id));
+    const groups = (direction.groups ?? []).map((group) => ({
+      title: group.title,
+      ids: group.publication_ids.filter((id) => !selected.has(id))
+    })).filter((group) => group.ids.length);
+    return { groups, count: groups.reduce((sum, group) => sum + group.ids.length, 0) };
+  });
   eleventyConfig.addFilter("sortPublications", (items = []) =>
     [...items].sort((a, b) => b.date_iso.localeCompare(a.date_iso))
   );

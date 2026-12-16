@@ -48,9 +48,56 @@
     if (!readStoredTheme()) applyTheme(event.matches ? "dark" : "light", false);
   });
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll("img[data-animation]").forEach((image) => {
+    const poster = image.getAttribute("src");
+    if (!motion.matches) image.src = image.dataset.animation;
+    motion.addEventListener?.("change", (event) => {
+      image.src = event.matches ? poster : image.dataset.animation;
+    });
+  });
+
+  const areas = document.querySelector(".area-grid");
+  if (areas) {
+    const previous = document.querySelector(".area-prev");
+    const next = document.querySelector(".area-next");
+
+    function updateAreaButtons() {
+      const end = areas.scrollWidth - areas.clientWidth;
+      previous.hidden = next.hidden = end <= 1;
+      previous.disabled = areas.scrollLeft <= 1;
+      next.disabled = areas.scrollLeft >= end - 1;
+    }
+
+    function moveArea(direction) {
+      const [first, second] = areas.children;
+      if (!second) return;
+      areas.scrollBy({
+        left: direction * (second.offsetLeft - first.offsetLeft),
+        behavior: motion.matches ? "instant" : "smooth"
+      });
+    }
+
+    previous.addEventListener("click", () => moveArea(-1));
+    next.addEventListener("click", () => moveArea(1));
+    areas.addEventListener("scroll", updateAreaButtons);
+    new ResizeObserver(updateAreaButtons).observe(areas);
+    updateAreaButtons();
+  }
+
+  document.querySelectorAll(".research-more").forEach((button) => {
+    const groups = document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click", () => {
+      groups.hidden = !groups.hidden;
+      button.setAttribute("aria-expanded", String(!groups.hidden));
+    });
+    groups.hidden = true;
+    button.hidden = false;
+  });
+
   const revealItems = document.querySelectorAll(".scroll-reveal");
-  if (!reduceMotion && revealItems.length > 0 && "IntersectionObserver" in window) {
+  if (!motion.matches && revealItems.length > 0 && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;

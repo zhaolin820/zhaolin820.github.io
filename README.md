@@ -39,7 +39,7 @@ All site content is data-driven and separated from page templates:
 ├── assets/
 │   ├── css/site.css                  # Monochrome academic theme, Pantone 485 hover, & dark mode
 │   ├── images/                       # Portrait (me.jpg), HKU/ECE SVG logos, & research figures
-│   ├── js/site.js                    # Theme toggle & scroll-reveal animations
+│   ├── js/site.js                    # Theme, scroll effects, GIF playback and paper lists
 │   └── pdfs/                         # Award certificates & documents
 ├── data/
 │   ├── publications.json             # Canonical public publications catalog
@@ -103,6 +103,20 @@ Contains structured arrays for:
 - `talks`: Talks & tutorials (`year`, `title`, `venue`)
 - `service_groups`: Professional service grouped into `Editorial Positions`, `Conference Organizing Committees`, `Technical Program Committees`, and `Standardization`
 - `teaching`: Courses (`year`, `course`, `institution`)
+
+### 4. Updating research directions (`src/_data/research.json`)
+
+The homepage cards and Research page use the same ordered list of directions. Keep each `id` stable for links to `/research.html#<id>`. Set `title` and `summary` for each direction. Use `short_title` only if a homepage card needs a shorter name. Directions without papers can omit `groups` and `selected_publications`.
+
+- Omit image fields for a text-only card. Set `image` and `image_alt` to display one main image on both pages. Keep the subject visible when cropped to fit the card. The homepage card links to the matching Research section.
+- For animations, set `image` to the animated resource and `poster` to a static frame. Both pages show the poster when JavaScript is disabled or the visitor prefers reduced motion.
+- The first three illustrations use self-contained SVGs. The `#flow` fragment enables animation, and the plain URL displays the still.
+- `site-specific-models.svg` switches between a city block and a campus. The channel surface and the highlighted decision path illustrate how learning and reasoning vary by site.
+- `wireless-twin.svg` places a blue digital model above the street it represents. Both views share the same vehicle motion and wireless link. The two illustrations use original, synthetic scenes.
+- `agentic-ai-for-wireless-networks.svg` animates the evaluation, optimization and feedback cycle.
+- Run `node scripts/draw-wireless-edge-motion.mjs` with `sharp` to animate the original edge AI rendering. Its paths follow the camera projection of the Blender scene. The site build uses the prepared files directly.
+- List each paper once per direction in `groups[].publication_ids`. For a single list without topic headings, use one group and omit its `title`. To feature a paper, add its `id`, compact `label` and abbreviated `venue` to `selected_publications`. The site reads the title, year and link from the catalog and removes featured papers from the expandable lists.
+- To link a project, include its exact name in `summary` and list its ID from `software.json` in `software_ids`. The first mention links to the project on the Software page. Run `npm run test:data` to check the references.
 
 ## Deployment
 

@@ -52,14 +52,36 @@ for (const item of allItems) {
   }
 }
 
+const directionIds = new Set();
 for (const direction of research.directions ?? []) {
-  if (!direction.id || !direction.title || !direction.summary || !direction.image || !direction.image_alt) {
+  if (!direction.id || !direction.title || !direction.summary) {
     errors.push(`Research direction ${direction.id || "(missing id)"} is incomplete.`);
   }
+  if (direction.image && !direction.image_alt) errors.push(`${direction.id}: research image needs alt text.`);
+  if (!direction.image && (direction.image_alt || direction.poster)) {
+    errors.push(`${direction.id}: image_alt and poster require an image.`);
+  }
+  if (directionIds.has(direction.id)) errors.push(`Duplicate research direction: ${direction.id}`);
+  directionIds.add(direction.id);
+  for (const id of direction.software_ids ?? []) {
+    const project = software.projects.find((item) => item.id === id);
+    if (!project) errors.push(`${direction.id}: unknown software project ${id}.`);
+    else if (!direction.summary?.includes(project.name)) errors.push(`${direction.id}: mention ${project.name} in the summary to link it.`);
+  }
+  const papers = new Set();
   for (const group of direction.groups ?? []) {
     for (const id of group.publication_ids ?? []) {
       if (!ids.has(id)) errors.push(`Research group ${group.title} references unknown publication id: ${id}`);
+      if (papers.has(id)) errors.push(`${direction.id}: duplicate paper ${id}.`);
+      papers.add(id);
     }
+  }
+  const selected = new Set();
+  for (const { id, label, venue } of direction.selected_publications ?? []) {
+    if (!papers.has(id)) errors.push(`${direction.id}: selected paper ${id} must belong to a topic.`);
+    if (selected.has(id)) errors.push(`${direction.id}: duplicate selected paper ${id}.`);
+    if (!label || !venue) errors.push(`${direction.id}: selected paper ${id} needs a label and venue.`);
+    selected.add(id);
   }
 }
 
