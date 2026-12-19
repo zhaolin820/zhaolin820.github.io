@@ -401,6 +401,11 @@
   .site-footer p {
     margin: 0;
   }
+
+  .site-footer a {
+    color: inherit;
+    text-decoration: underline;
+  }
 }
 
 @layer components {
@@ -914,28 +919,17 @@
     object-fit: cover;
   }
 
-  /* Let the SVG fit its labels and photograph independently. */
+  /* These SVGs position their labels independently of the full-bleed scenes. */
+  #site-specific-learning .research-image,
+  #wireless-digital-twins .research-image,
   #agentic-ai-for-wireless-networks .research-image {
     object-fit: fill;
   }
 
-  /* Preserve the full site, its twin and the aperture in taller rows. */
-  #site-specific-learning .research-image,
-  #wireless-digital-twins .research-image,
+  /* Keep both the diagrams and field legend visible in tall rows. */
+  #wireless-for-edge-and-physical-ai .research-image,
   #electromagnetic-signal-information-theory .research-image {
     object-fit: contain;
-  }
-
-  #site-specific-learning .research-image {
-    background: linear-gradient(#f3f4f8 18%, #dcdedf 82%);
-  }
-
-  #wireless-digital-twins .research-image {
-    background: linear-gradient(#f8f9fb 18%, #dbdcde 82%);
-  }
-
-  #electromagnetic-signal-information-theory .research-image {
-    background: linear-gradient(#fcfdfc 17%, #dae5ec 83%);
   }
 
   .area-figure .area-number,
@@ -970,6 +964,15 @@
   .area-figure::before {
     inline-size: 4.5rem;
     block-size: 3.25rem;
+  }
+
+  .light-figure::before {
+    content: none;
+  }
+
+  .light-figure .area-number {
+    color: #41454b;
+    text-shadow: none;
   }
 
   .research-body {

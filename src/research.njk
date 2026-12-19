@@ -17,7 +17,7 @@ currentNav: Research
 {% set remaining = direction | remainingPapers %}
 <article id="{{ direction.id }}" class="research-direction scroll-reveal" aria-labelledby="{{ direction.id }}-title">
   {% if direction.image %}
-  <div class="research-figure">
+  <div class="research-figure{% if direction.light_figure %} light-figure{% endif %}">
     <img class="research-image" src="{{ direction.poster or direction.image }}" alt="{{ direction.image_alt }}"
          {% if direction.poster %}data-animation="{{ direction.image }}" loading="lazy"{% endif %}>
     <span class="area-number" aria-hidden="true">{{ number }}</span>

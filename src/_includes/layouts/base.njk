@@ -90,7 +90,13 @@
 
   <footer class="site-footer">
     <div class="site-shell footer-inner">
-      <p>&copy; {{ currentYear }} {{ site.name }}. All rights reserved.</p>
+      <p>&copy; {{ currentYear }} {{ site.name }}. All rights reserved.
+        {% if currentNav == "Home" or currentNav == "Research" %}
+        <br>Map data and aerial imagery &copy; HKSAR Government, Lands Department via
+        <a href="https://3d.map.gov.hk/mapviewer/app/download-api?l=en-US">Open3Dhk</a> and
+        <a href="https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1701762716904_4826&amp;lang=en">CSDI Portal</a>.
+        {% endif %}
+      </p>
     </div>
   </footer>
 </body>

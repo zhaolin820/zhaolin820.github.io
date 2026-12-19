@@ -69,7 +69,7 @@ socialImage: /assets/images/me.jpg
       {% for direction in research.directions %}
       <a class="area-card" href="/research.html#{{ direction.id }}">
         {% if direction.image %}
-        <span class="area-figure">
+        <span class="area-figure{% if direction.light_figure %} light-figure{% endif %}">
           <img class="area-image" alt="" src="{{ direction.poster or direction.image }}"
                {% if direction.poster %}data-animation="{{ direction.image }}" loading="lazy"{% endif %}>
           <span class="area-number" aria-hidden="true">{{ loop.index | directionNumber }}</span>

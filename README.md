@@ -110,11 +110,13 @@ The homepage cards and Research page use the same ordered list of directions. Ke
 
 - Omit image fields for a text-only card. Set `image` and `image_alt` to display one main image on both pages. Keep the subject visible when cropped to fit the card. The homepage card links to the matching Research section.
 - For animations, set `image` to the animated resource and `poster` to a static frame. Both pages show the poster when JavaScript is disabled or the visitor prefers reduced motion.
-- The first three illustrations use self-contained SVGs. The `#flow` fragment enables animation, and the plain URL displays the still.
-- `site-specific-models.svg` switches between a city block and a campus. The channel surface and the highlighted decision path illustrate how learning and reasoning vary by site.
-- `wireless-twin.svg` places a blue digital model above the street it represents. Both views share the same vehicle motion and wireless link. The two illustrations use original, synthetic scenes.
+- The first four illustrations use self-contained SVGs. The `#flow` fragment enables animation, and the plain URL displays the still. Set `light_figure` to `true` for dark numbering on white backgrounds.
+- `site-specific-models.svg` switches between two Hong Kong neighborhoods. Samples reveal the local radio pattern in green. Burgundy hatching marks areas prioritized by each network. The samples, patterns and priorities are illustrative.
+- `wireless-twin.svg` compares a projected aerial photograph and a matching OpenAirTwin model. The direct and reflected paths are schematic.
+- The first two figures use map data © HKSAR Government, Lands Department via [Open3Dhk](https://3d.map.gov.hk/mapviewer/app/download-api?l=en-US) (3D scene tiles 11-SW-7A to 7D) and the [CSDI Portal](https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1701762716904_4826&lang=en) (2025 true digital orthophoto T11-SW-A). Keep the source credit in the footer on pages using these figures.
 - `agentic-ai-for-wireless-networks.svg` animates the evaluation, optimization and feedback cycle.
-- Run `node scripts/draw-wireless-edge-motion.mjs` with `sharp` to animate the original edge AI rendering. Its paths follow the camera projection of the Blender scene. The site build uses the prepared files directly.
+- `wireless-edge-physical-ai.svg` overlays the 3D scene with wireless links and three edge models. The animation follows observations from devices, coordination between base stations, inference and decisions sent back to devices.
+- `electromagnetic-field.webp` and its JPEG poster show the signed transverse electric field on a three-dimensional grid. The end faces are observation planes. The color scale compresses the amplitude range to show weak fields.
 - List each paper once per direction in `groups[].publication_ids`. For a single list without topic headings, use one group and omit its `title`. To feature a paper, add its `id`, compact `label` and abbreviated `venue` to `selected_publications`. The site reads the title, year and link from the catalog and removes featured papers from the expandable lists.
 - To link a project, include its exact name in `summary` and list its ID from `software.json` in `software_ids`. The first mention links to the project on the Software page. Run `npm run test:data` to check the references.
 

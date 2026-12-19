@@ -6,7 +6,7 @@
       "summary": "Buildings and terrain shape how radio waves propagate, so channel patterns learned at one site may not hold at another. We train site-specific models to capture these patterns for wireless AI. We also study how autonomous agents can use each site’s network topology, resource limits, and service requirements to optimize the network and develop applications for its users.",
       "image": "/assets/images/site-specific-models.svg#flow",
       "poster": "/assets/images/site-specific-models.svg",
-      "image_alt": "As the setting changes from a city block to an open campus, the surface on the left shows the radio patterns learned at each site. The highlighted branch on the right shows the agent’s choice for that site.",
+      "image_alt": "On two Hong Kong street maps, scattered observations reveal distinct radio patterns in green. Burgundy hatching marks the areas each network prioritizes.",
       "selected_publications": [
         {
           "id": "generative-site-specific-beamforming-for-next-generation-spatial-intelligence",
@@ -70,7 +70,7 @@
       "summary": "We develop OpenAirTwin, an open-source platform for high-fidelity radio simulations in 3D models of real sites. Researchers can use it to generate data, train wireless AI models, and test algorithms under repeatable conditions. We also study how much geometric detail is needed and which material properties matter most for accurate channel predictions.",
       "image": "/assets/images/wireless-twin.svg#flow",
       "poster": "/assets/images/wireless-twin.svg",
-      "image_alt": "A blue digital twin floats above the street it represents. The vehicle and its wireless connection to the base station move in sync in both views.",
+      "image_alt": "A moving boundary compares an aerial view of the HKU campus with the same buildings in OpenAirTwin. Colored lines illustrate direct and reflected radio paths between a transmitter and receiver.",
       "software_ids": [
         "openairtwin"
       ],
@@ -124,17 +124,18 @@
       "id": "wireless-for-edge-and-physical-ai",
       "title": "Wireless for Edge and Physical AI",
       "summary": "As AI extends from the cloud to the network edge and the physical world, intelligence becomes increasingly distributed across devices and infrastructure. We study how wireless communication, computation, and intelligence can be jointly designed to support scalable and efficient AI services, as well as reliable, real-time interaction with the physical world.",
-      "image": "/assets/images/wireless-edge-physical-ai.webp",
-      "poster": "/assets/images/wireless-edge-physical-ai.jpg",
-      "image_alt": "Vehicles, a drone, wind turbines and an industrial facility send observations to edge AI models through base stations. The stations exchange information and send responses back to the devices."
+      "image": "/assets/images/wireless-edge-physical-ai.svg#flow",
+      "poster": "/assets/images/wireless-edge-physical-ai.svg",
+      "image_alt": "Three base stations coordinate AI models at the network edge. Vehicles, wind turbines, a factory and a drone send observations and receive decisions over wireless links."
     },
     {
       "id": "electromagnetic-signal-information-theory",
       "title": "Electromagnetic Signal and Information Theory",
       "summary": "We study the fundamental limits of wireless communication and sensing by linking Maxwell’s equations with information theory. We explore how signal processing and information theory change as we move from signals sampled at discrete antenna locations to electromagnetic fields that vary continuously in space. For example, we apply this framework to beamforming, waveform design, and capacity analysis for continuous-aperture arrays (CAPAs).",
       "image": "/assets/images/electromagnetic-field.webp",
+      "light_figure": true,
       "poster": "/assets/images/electromagnetic-field-still.jpg",
-      "image_alt": "A cutaway of a simulated three-dimensional electric field shows wavefronts propagating between two continuous apertures.",
+      "image_alt": "A three-dimensional cutaway shows a simulated electromagnetic wave propagating along the z axis. Blue and red represent negative and positive values of the transverse electric field component Ey.",
       "selected_publications": [
         {
           "id": "electromagnetic-signal-and-information-theory-a-continuous-aperture-array-perspective",
