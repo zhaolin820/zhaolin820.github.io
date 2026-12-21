@@ -406,6 +406,64 @@
     color: inherit;
     text-decoration: underline;
   }
+
+  .map-credits-toggle {
+    display: grid;
+    place-items: center start;
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    padding-inline-start: 0.1875rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .map-credits-toggle:hover,
+  .site-footer a:hover {
+    color: var(--accent-hover);
+  }
+
+  #map-credits {
+    inline-size: min(26rem, 100% - 2rem);
+    max-block-size: calc(100dvh - 8rem);
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.875rem;
+    text-align: start;
+    box-shadow: 0 3px 16px #0001;
+  }
+
+  #map-credits p + p {
+    margin-block-start: 0.5rem;
+  }
+
+  @supports (bottom: anchor(top)) {
+    .footer-inner {
+      anchor-name: --footer;
+    }
+
+    #map-credits {
+      position: absolute;
+      inset: auto 0 anchor(--footer top);
+      margin: 0 auto 0.75rem;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .footer-inner {
+      flex-wrap: wrap;
+    }
+
+    .map-credits-toggle {
+      display: none;
+    }
+  }
 }
 
 @layer components {
